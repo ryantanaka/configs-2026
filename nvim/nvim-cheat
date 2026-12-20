@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# nvim cheat sheet — based on your custom init.lua (leader = Space)
+# Install: chmod +x ~/.local/bin/nvim-cheat && add ~/.local/bin to PATH
+#          (or symlink: ln -s ~/Documents/configs-2026/nvim/nvim-cheat ~/.local/bin/nvim-cheat)
+# Usage:   nvim-cheat
+
+bold=$'\033[1m'
+dim=$'\033[2m'
+cyan=$'\033[36m'
+yellow=$'\033[33m'
+green=$'\033[32m'
+magenta=$'\033[35m'
+blue=$'\033[34m'
+red=$'\033[31m'
+reset=$'\033[0m'
+
+cat <<EOF
+
+${bold}${cyan}══════════════════════════════════════════════════════════${reset}
+${bold}  NVIM CHEAT SHEET ${dim}(leader = Space)${reset}
+${bold}${cyan}══════════════════════════════════════════════════════════${reset}
+
+${bold}${yellow}FIND & JUMP ${dim}(telescope)${reset}
+  <leader>ff                    Find file by name
+  <leader>fg                    Search text in whole project (ripgrep)
+  <leader>fb                    Switch between open files (buffers)
+  <leader>fs                    Jump to any class / method by name
+  <leader>fd                    List all errors and warnings
+  ${dim}inside a picker:${reset}
+  type                          Filter the list
+  Ctrl+n / Ctrl+p               Move down / up
+  Enter                         Open the selection
+  Esc Esc                       Cancel (first Esc leaves insert mode)
+
+${bold}${green}MOVING AROUND CODE ${dim}(needs the language server attached)${reset}
+  gd                            Go to definition (works into JDK source)
+  Ctrl+o                        Jump back to where you were
+  Ctrl+i                        Jump forward again
+  grr                           Find all references
+  gri                           Go to implementation
+  gO                            Outline of this file (classes, methods)
+  K                             Docs for the name under the cursor
+  Ctrl+^                        Flip to the previous file
+
+${bold}${magenta}FIXING & CHANGING CODE${reset}
+  gra                           Code actions: add import, implement
+                                missing methods, generate constructor
+  grn                           Rename everywhere
+  ]d / [d                       Next / previous error
+  <leader>e                     Show full error message under cursor
+  Ctrl+s ${dim}(insert mode)${reset}          Signature help for the method
+
+${bold}${blue}AUTOCOMPLETE ${dim}(blink.cmp, insert mode)${reset}
+  Ctrl+Space                    Open menu; press again with menu open
+                                to show docs, once more to hide them
+  Ctrl+n / Ctrl+p               Move through suggestions (or arrows)
+  Ctrl+y                        Accept the highlighted suggestion
+  Ctrl+e                        Close the menu
+  Ctrl+b / Ctrl+f               Scroll the docs window
+  Ctrl+k                        Toggle method signature popup
+
+${bold}${red}BUILD & RUN${reset}
+  <leader>r                     Save + run "mvn -q compile exec:java"
+                                in the last tmux pane you used
+  ${dim}by hand, in tmux:${reset}
+  mvn -q compile exec:java      Compile and run (needs exec.mainClass
+                                in pom.xml properties)
+  mvn clean                     Wipe target/ if a build looks stale
+
+${bold}${cyan}EDITING EXTRAS ${dim}(from your vimrc)${reset}
+  Ctrl+d / Ctrl+u               Half-page down / up, cursor stays centred
+  n / N                         Next / previous search match, centred
+  <leader>h                     Clear search highlighting
+  :ls                           List open buffers
+  :bn / :bp                     Next / previous buffer
+
+${bold}${yellow}PLUGINS ${dim}(lazy.nvim)${reset}
+  :Lazy                         Plugin manager window (q to close)
+  :Lazy sync                    Install / update / clean everything
+  :checkhealth vim.lsp          Is the language server running?
+  :LspRestart                   Restart the language server
+
+${bold}${green}WHAT THE CONFIG DOES${reset}
+  Plugins       telescope (+plenary), blink.cmp, nvim-jdtls
+  Java server   jdtls, started on a Homebrew JDK via JAVA_HOME
+                (only for the server, not your shell's java)
+  Needs         a pom.xml in the folder you start nvim from,
+                otherwise you get "non-project file" warnings
+  Settings      4-space indent, relative line numbers, system
+                clipboard, ruler at column 100, no swap files,
+                undo history kept between sessions
+  Config file   ~/.config/nvim/init.lua
+  Plugin files  ~/.local/share/nvim/lazy/
+
+${bold}${cyan}══════════════════════════════════════════════════════════${reset}
+
+EOF
