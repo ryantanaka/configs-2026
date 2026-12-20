@@ -31,6 +31,8 @@ opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.wrap = false
 opt.clipboard = "unnamedplus" -- system clipboard
+opt.splitright = true -- vertical splits open on the right
+opt.splitbelow = true -- horizontal splits open below
 
 -- Appearance
 opt.cursorline = true
@@ -53,6 +55,21 @@ map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")
 map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
+
+-- Splits. Move with Ctrl+h/j/k/l. tmux only grabs Alt+arrows, Shift+arrows and
+-- its Ctrl+a prefix, so none of these collide with it.
+-- (Ctrl+l used to redraw the screen; :nohlsearch and <leader>h cover most of that.)
+map("n", "<C-h>", "<C-w>h", { desc = "Go to left split" })
+map("n", "<C-j>", "<C-w>j", { desc = "Go to lower split" })
+map("n", "<C-k>", "<C-w>k", { desc = "Go to upper split" })
+map("n", "<C-l>", "<C-w>l", { desc = "Go to right split" })
+
+-- Resize in small steps (leader based, so tmux's Shift+arrows stay tmux's)
+map("n", "<leader>,", "<cmd>vertical resize -5<CR>", { desc = "Narrower split" })
+map("n", "<leader>.", "<cmd>vertical resize +5<CR>", { desc = "Wider split" })
+map("n", "<leader>-", "<cmd>resize -3<CR>", { desc = "Shorter split" })
+map("n", "<leader>+", "<cmd>resize +3<CR>", { desc = "Taller split" })
+map("n", "<leader>=", "<C-w>=", { desc = "Equalize split sizes" })
 
 ---------------------------------------------------------------------------
 -- Plugin manager (lazy.nvim installs itself on first launch)

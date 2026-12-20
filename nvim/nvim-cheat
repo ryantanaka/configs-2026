@@ -74,6 +74,20 @@ ${bold}${cyan}EDITING EXTRAS ${dim}(from your vimrc)${reset}
   :ls                           List open buffers
   :bn / :bp                     Next / previous buffer
 
+${bold}${magenta}SPLITS ${dim}(several files on screen)${reset}
+  :vs   or  Ctrl+w v            Vertical split: side by side
+  :sp   or  Ctrl+w s            Horizontal split: stacked top / bottom
+                                (new split opens on the right / below)
+  Ctrl+h / j / k / l            Move between splits
+  :q                            Close this split (last one quits nvim)
+  Ctrl+w o                      Close every split except this one
+  <leader>, / <leader>.         Narrower / wider (5 columns)
+  <leader>- / <leader>+         Shorter / taller (3 rows)
+  <leader>=                     Equalize all split sizes
+  ${dim}from a telescope picker:${reset}
+  Ctrl+x / Ctrl+v               Open the file in a horizontal / vertical split
+  ${dim}tmux is untouched: it keeps Alt+Arrow, Shift+Arrow and Ctrl+a.${reset}
+
 ${bold}${yellow}PLUGINS ${dim}(lazy.nvim)${reset}
   :Lazy                         Plugin manager window (q to close)
   :Lazy sync                    Install / update / clean everything
@@ -88,7 +102,8 @@ ${bold}${green}WHAT THE CONFIG DOES${reset}
                 otherwise you get "non-project file" warnings
   Settings      4-space indent, relative line numbers, system
                 clipboard, ruler at column 100, no swap files,
-                undo history kept between sessions
+                undo history kept between sessions,
+                new splits open right / below
   Config file   ~/.config/nvim/init.lua
   Plugin files  ~/.local/share/nvim/lazy/
 
